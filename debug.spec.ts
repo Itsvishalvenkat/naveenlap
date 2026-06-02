@@ -9,17 +9,5 @@ test.describe('Debug Page Structure', () => {
         await page.goto("https://letcode.in/");
     });
 
-    test('Inspect available links', async () => {
-        // Click on Explore Workspace
-        await page.waitForSelector(`//a[text()="Explore Workspace"]`);
-        await page.getByRole('link', { name: 'Explore Workspace' }).click();
-        await page.waitForLoadState('networkidle');
-
-        // Get all available links
-        const links = await page.locator('//a').allTextContents();
-        console.log('Available links:', links);
-
-        // Screenshot
-        await page.screenshot({ path: 'screenshots/workspace-links.png' });
-    });
+  
 });
